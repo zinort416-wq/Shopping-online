@@ -1,0 +1,228 @@
+/* ═══════════════════════════════════════════════════════════════ */
+/* ADMIN MENU CSS - Menu ពិសេស​សម្រាប់ admin ប៉ុណ្ណោះ */
+/* ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --admin-primary: #ff6b35;
+  --admin-secondary: #1a1a2e;
+  --admin-accent: #f77f00;
+  --admin-text: #fff;
+  --admin-border: #2d2d44;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* ADMIN NAVBAR - ក្រឡាប់ navBar */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--admin-secondary) 0%, #2d2d3d 100%);
+  border-bottom: 3px solid var(--admin-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Admin Brand / Logo */
+.admin-navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--admin-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-navbar-brand i {
+  font-size: 1.8rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* NAV ITEMS - ប៊ូតុង menu */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-nav-items {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.admin-nav-btn {
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--admin-text);
+  padding: 0.7rem 1.2rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.admin-nav-btn:hover {
+  background-color: rgba(255, 107, 53, 0.1);
+  border-color: var(--admin-primary);
+  transform: translateY(-2px);
+}
+
+.admin-nav-btn.active {
+  background-color: var(--admin-primary);
+  border-color: var(--admin-primary);
+  color: white;
+  box-shadow: 0 4px 10px rgba(255, 107, 53, 0.3);
+}
+
+.admin-nav-btn i {
+  font-size: 1.2rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* NAV USER - ផ្នែក admin profile */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-nav-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-name {
+  color: var(--admin-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 107, 53, 0.1);
+  border-radius: 5px;
+}
+
+.admin-logout-btn {
+  background-color: #d32f2f;
+  border: none;
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.admin-logout-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* RESPONSIVE - ឆលើយតប */
+/* ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .admin-navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .admin-navbar-brand {
+    width: 100%;
+  }
+
+  .admin-nav-items {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .admin-nav-btn {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .admin-nav-user {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .admin-name {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .admin-logout-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .admin-nav-btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .admin-logout-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* ANIMATIONS & EFFECTS */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-nav-btn {
+  position: relative;
+}
+
+.admin-nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--admin-primary);
+  transition: width 0.3s ease;
+}
+
+.admin-nav-btn:hover::after,
+.admin-nav-btn.active::after {
+  width: 100%;
+}
+
+/* Dark mode support */
+body.dark-mode .admin-navbar {
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+}
+
+body.dark-mode .admin-nav-btn:hover {
+  background-color: rgba(255, 107, 53, 0.2);
+}
+
+body.dark-mode .admin-logout-btn:hover {
+  background-color: #c62828;
+}

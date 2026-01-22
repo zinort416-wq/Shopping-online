@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - ផ្ទាំងក្រុមការងារ​ផ្ទាំងមេ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/sony-theme.css">
+  <link rel="stylesheet" href="../css/admin-menu.css">
+  <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+  <!-- Admin Navigation Menu -->
+  <nav class="admin-navbar">
+    <div class="admin-navbar-brand">
+      <i class="fas fa-crown"></i> Admin Panel
+    </div>
+    <div class="admin-nav-items">
+      <button class="admin-nav-btn active" data-section="dashboard">
+        <i class="fas fa-chart-line"></i> Dashboard
+      </button>
+      <button class="admin-nav-btn" data-section="products">
+        <i class="fas fa-boxes"></i> Products
+      </button>
+      <button class="admin-nav-btn" data-section="orders">
+        <i class="fas fa-receipt"></i> Orders
+      </button>
+      <button class="admin-nav-btn" data-section="users">
+        <i class="fas fa-users"></i> Users
+      </button>
+      <button class="admin-nav-btn" data-section="settings">
+        <i class="fas fa-cog"></i> Settings
+      </button>
+    </div>
+    <div class="admin-nav-user">
+      <span id="adminName" class="admin-name"></span>
+      <button class="admin-logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Admin Container -->
+  <div class="admin-container">
+    <!-- Dashboard Section -->
+    <section class="admin-section active" id="dashboard-section">
+      <div class="section-header">
+        <h1>📊 Dashboard - ផ្ទាំងលក្ខណ៍ប្រតិបត្តិការ</h1>
+        <p>ស្វាគមន៍​ទៅកាន់​ផ្ទាំងក្រុមការងារ​ផ្ទាំងមេ</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <i class="fas fa-shopping-bag"></i>
+          <h3>ដៃគូលក់ឡើង</h3>
+          <p class="stat-number" id="totalOrders">0</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-dollar-sign"></i>
+          <h3>ចំណូលសរុប</h3>
+          <p class="stat-number" id="totalRevenue">$0</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-boxes"></i>
+          <h3>ផលិតផលសរុប</h3>
+          <p class="stat-number" id="totalProducts">0</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-users"></i>
+          <h3>អតិថិជនសរុប</h3>
+          <p class="stat-number" id="totalUsers">0</p>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="recent-orders">
+          <h2>📋 ដៃគូលក់ដែលថ្មីៗ</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>អតិថិជន</th>
+                <th>ថ្ងៃលេខ</th>
+                <th>ចំនួនទឹកប្រាក់</th>
+                <th>ស្ថានភាព</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <tr><td colspan="5" class="text-center">មិនមានដៃគូលក់</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="admin-section" id="products-section">
+      <div class="section-header">
+        <h1>📦 Products - ផលិតផល</h1>
+        <button class="btn btn-primary" id="addProductBtn">
+          <i class="fas fa-plus"></i> Add Product
+        </button>
+      </div>
+
+      <div class="products-filters">
+        <input type="text" class="form-control" id="productSearch" placeholder="ស្វាគមន៍​ផលិតផល...">
+        <select class="form-select" id="categoryFilter">
+          <option value="">គ្រប់ប្រភេទ</option>
+          <option value="electronics">ផលិតផលអេឡិចត្រូនិច</option>
+          <option value="fashion">ម៉ូដ</option>
+          <option value="food">អាហារ</option>
+          <option value="beauty">ស្រស់ស្អាត</option>
+          <option value="book">សៀវភៅ</option>
+          <option value="home">ផ្ទះ</option>
+        </select>
+      </div>
+
+      <table class="admin-table products-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ឈ្មោះ</th>
+            <th>ប្រភេទ</th>
+            <th>តម្លៃ</th>
+            <th>ស្តុក</th>
+            <th>សកម្មភាព</th>
+          </tr>
+        </thead>
+        <tbody id="productsTableBody">
+          <tr><td colspan="6" class="text-center">កំពុងផ្ទុក​ផលិតផល...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="admin-section" id="orders-section">
+      <div class="section-header">
+        <h1>🛍️ Orders - ដៃគូលក់</h1>
+      </div>
+
+      <div class="orders-filters">
+        <select class="form-select" id="orderStatusFilter">
+          <option value="">ស្ថានភាពទាំងអស់</option>
+          <option value="pending">ស្ថានភាព​រង់ចាំ</option>
+          <option value="processing">កំពុងដំណើរការ</option>
+          <option value="shipped">បានផ្ញើ</option>
+          <option value="delivered">បានគេដឹង</option>
+          <option value="cancelled">បានលុប</option>
+        </select>
+      </div>
+
+      <table class="admin-table orders-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Order ID</th>
+            <th>អតិថិជន</th>
+            <th>ថ្ងៃលេខ</th>
+            <th>ចំនួនទឹកប្រាក់</th>
+            <th>ស្ថានភាព</th>
+            <th>សកម្មភាព</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr><td colspan="7" class="text-center">កំពុងផ្ទុក​ដៃគូលក់...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Users Section -->
+    <section class="admin-section" id="users-section">
+      <div class="section-header">
+        <h1>👥 Users - អ្នកប្រើប្រាស់</h1>
+        <button class="btn btn-primary" id="addUserBtn">
+          <i class="fas fa-user-plus"></i> Add User
+        </button>
+      </div>
+
+      <div class="users-filters">
+        <input type="text" class="form-control" id="userSearch" placeholder="ស្វាគមន៍​អ្នកប្រើប្រាស់...">
+        <select class="form-select" id="userRoleFilter">
+          <option value="">ឈានទាក់ទងទាំងអស់</option>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <table class="admin-table users-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ឈ្មោះ</th>
+            <th>Email</th>
+            <th>ឈានទាក់ទង</th>
+            <th>ថ្ងៃលេខ</th>
+            <th>សកម្មភាព</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody">
+          <tr><td colspan="6" class="text-center">កំពុងផ្ទុក​អ្នកប្រើប្រាស់...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Settings Section -->
+    <section class="admin-section" id="settings-section">
+      <div class="section-header">
+        <h1>⚙️ Settings - ការកំណត់</h1>
+      </div>
+
+      <div class="settings-content">
+        <div class="settings-group">
+          <h3>🏪 Store Settings</h3>
+          <form id="storeSettingsForm">
+            <div class="mb-3">
+              <label for="storeName" class="form-label">ឈ្មោះ​ហាង</label>
+              <input type="text" class="form-control" id="storeName" value="">
+            </div>
+            <div class="mb-3">
+              <label for="storeEmail" class="form-label">Email ហាង</label>
+              <input type="email" class="form-control" id="storeEmail" value="">
+            </div>
+            <div class="mb-3">
+              <label for="storePhone" class="form-label">ទូរស័ព្ទ ហាង</label>
+              <input type="tel" class="form-control" id="storePhone" value="">
+            </div>
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-save"></i> Save Settings
+            </button>
+          </form>
+        </div>
+
+        <div class="settings-group">
+          <h3>🎨 Display Settings</h3>
+          <form id="displaySettingsForm">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="darkModeToggle">
+              <label class="form-check-label" for="darkModeToggle">
+                មុងងងង់ ទាំងលអ
+              </label>
+            </div>
+          </form>
+        </div>
+
+        <div class="settings-group">
+          <h3>🔐 System Settings</h3>
+          <button class="btn btn-warning" id="backupBtn">
+            <i class="fas fa-database"></i> Create Backup
+          </button>
+          <button class="btn btn-danger" id="resetBtn">
+            <i class="fas fa-redo"></i> Reset Database
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="productModalTitle">Add Product</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm">
+            <div class="mb-3">
+              <label for="productName" class="form-label">ឈ្មោះផលិតផល</label>
+              <input type="text" class="form-control" id="productName" required>
+            </div>
+            <div class="mb-3">
+              <label for="productCategory" class="form-label">ប្រភេទ</label>
+              <select class="form-select" id="productCategory" required>
+                <option value="">Select Category</option>
+                <option value="electronics">ផលិតផលអេឡិចត្រូនិច</option>
+                <option value="fashion">ម៉ូដ</option>
+                <option value="food">អាហារ</option>
+                <option value="beauty">ស្រស់ស្អាត</option>
+                <option value="book">សៀវភៅ</option>
+                <option value="home">ផ្ទះ</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="productPrice" class="form-label">តម្លៃ</label>
+              <input type="number" class="form-control" id="productPrice" step="0.01" required>
+            </div>
+            <div class="mb-3">
+              <label for="productStock" class="form-label">ស្តុក</label>
+              <input type="number" class="form-control" id="productStock" required>
+            </div>
+            <div class="mb-3">
+              <label for="productImage" class="form-label">រូបភាព</label>
+              <input type="text" class="form-control" id="productImage" placeholder="Image URL">
+            </div>
+            <div class="mb-3">
+              <label for="productDescription" class="form-label">ការពិពណ៌នា</label>
+              <textarea class="form-control" id="productDescription" rows="3"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/darkmode.js"></script>
+  <script src="../js/admin-menu.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

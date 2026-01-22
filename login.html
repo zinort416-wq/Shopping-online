@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Online Shopping</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/sony-theme.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon">🔐</div>
+      <h2 data-i18n="login">Welcome Back</h2>
+    </div>
+
+    <div class="auth-body">
+      <form id="loginForm">
+        <div id="loginError" class="error-message"></div>
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">👤 <span data-i18n="username">Username</span></label>
+          <input type="text" class="form-control" id="loginUsername" placeholder="Enter your username" data-i18n-placeholder="username-placeholder" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">🔑 <span data-i18n="password">Password</span></label>
+          <div class="password-toggle">
+            <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" data-i18n-placeholder="password-placeholder" required>
+            <span class="toggle-password" data-target="loginPassword">👁️</span>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn" data-i18n="sign-in">Sign In</button>
+      </form>
+
+      <div class="auth-link">
+        <span data-i18n="no-account">No account?</span> <a href="register.html" data-i18n="create-account">Create one</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/header.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/login.js"></script>
+<script>
+  function showError(inputId, message) {
+    const input = document.getElementById(inputId);
+    const errorDiv = document.getElementById('loginError');
+    errorDiv.classList.add('show');
+    input.classList.add('is-invalid');
+    input.classList.remove('is-valid');
+  }
+
+
+  function clearError(inputId) {
+    const input = document.getElementById(inputId);
+    input.classList.remove('is-invalid');
+  }
+
+  document.getElementById('loginUsername').addEventListener('focus', function() {
+    clearError('loginUsername');
+    document.getElementById('loginError').classList.remove('show');
+  });
+
+  document.getElementById('loginPassword').addEventListener('focus', function() {
+    clearError('loginPassword');
+    document.getElementById('loginError').classList.remove('show');
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    const errorDiv = document.getElementById('loginError');
+    
+    if (!username) {
+      showError('loginUsername', '⚠️ Username is required');
+      return;
+    }
+    if (!password) {
+      showError('loginPassword', '⚠️ Password is required');
+      return;
+    }
+    if (password.length < 6) {
+      showError('loginPassword', '⚠️ Password must be at least 6 characters');
+      return;
+    }
+
+    // Mark as valid before submitting
+    document.getElementById('loginUsername').classList.add('is-valid');
+    document.getElementById('loginPassword').classList.add('is-valid');
+    
+    setTimeout(() => {
+      localStorage.setItem('user', JSON.stringify({
+        username: username,
+        loginTime: new Date().toISOString()
+      }));
+      errorDiv.classList.remove('show');
+      window.location.href = 'index.html';
+    }, 500);
+  });
+</script>
+
+</body>
+</html>

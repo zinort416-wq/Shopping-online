@@ -1,0 +1,456 @@
+/* ═══════════════════════════════════════════════════════════════ */
+/* ADMIN DASHBOARD CSS - ផ្ទាំងក្រុមការងារ admin */
+/* ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --admin-primary: #ff6b35;
+  --admin-secondary: #1a1a2e;
+  --admin-accent: #f77f00;
+  --admin-bg: #0f0f1e;
+  --admin-card-bg: #1a1a2e;
+  --admin-text: #fff;
+  --admin-text-light: #b0b0b0;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* CONTAINER & LAYOUT */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-container {
+  padding: 2rem;
+  background-color: var(--admin-bg);
+  min-height: calc(100vh - 80px);
+  color: var(--admin-text);
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* SECTION STYLING */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.admin-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-accent) 100%);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.section-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: white;
+}
+
+.section-header p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0.5rem 0 0 0;
+}
+
+.section-header .btn {
+  margin-left: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* DASHBOARD STATS */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--admin-card-bg) 0%, #2d2d44 100%);
+  padding: 2rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--admin-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+}
+
+.stat-card i {
+  font-size: 2.5rem;
+  color: var(--admin-primary);
+  margin-bottom: 1rem;
+}
+
+.stat-card h3 {
+  font-size: 1rem;
+  color: var(--admin-text-light);
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  color: var(--admin-primary);
+  font-weight: bold;
+  margin: 1rem 0 0 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* TABLES */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--admin-card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin: 1rem 0;
+}
+
+.admin-table thead {
+  background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-accent) 100%);
+  color: white;
+}
+
+.admin-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--admin-primary);
+}
+
+.admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--admin-border);
+  color: var(--admin-text);
+}
+
+.admin-table tbody tr:hover {
+  background-color: rgba(255, 107, 53, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* FILTERS */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.products-filters,
+.orders-filters,
+.users-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.products-filters input,
+.products-filters select,
+.orders-filters select,
+.users-filters input,
+.users-filters select {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--admin-card-bg);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text);
+  padding: 0.75rem;
+  border-radius: 5px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--admin-card-bg);
+  border-color: var(--admin-primary);
+  color: var(--admin-text);
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+}
+
+.form-control::placeholder {
+  color: var(--admin-text-light);
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* BUTTONS */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--admin-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--admin-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.btn-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #45a049;
+}
+
+.btn-warning {
+  background-color: #ff9800;
+  color: white;
+}
+
+.btn-warning:hover {
+  background-color: #e68900;
+}
+
+.btn-danger {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #b71c1c;
+}
+
+.btn-secondary {
+  background-color: var(--admin-text-light);
+  color: var(--admin-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #999;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* SETTINGS */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.settings-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.settings-group {
+  background-color: var(--admin-card-bg);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--admin-border);
+}
+
+.settings-group h3 {
+  margin-top: 0;
+  color: var(--admin-primary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-group form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: var(--admin-primary);
+}
+
+.form-check-label {
+  cursor: pointer;
+  margin-bottom: 0;
+  color: var(--admin-text);
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* MODALS */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.modal-content {
+  background-color: var(--admin-card-bg);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--admin-border);
+  background-color: rgba(255, 107, 53, 0.1);
+}
+
+.modal-title {
+  color: var(--admin-primary);
+}
+
+.btn-close {
+  filter: brightness(1.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* RESPONSIVE */
+/* ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .admin-container {
+    padding: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-card i {
+    font-size: 2rem;
+  }
+
+  .stat-number {
+    font-size: 1.8rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .section-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .section-header .btn {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .products-filters,
+  .orders-filters,
+  .users-filters {
+    flex-direction: column;
+  }
+
+  .products-filters input,
+  .products-filters select,
+  .orders-filters select,
+  .users-filters input,
+  .users-filters select {
+    width: 100%;
+  }
+
+  .admin-table {
+    font-size: 0.9rem;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 0.75rem;
+  }
+
+  .settings-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-container {
+    padding: 0.5rem;
+  }
+
+  .section-header {
+    padding: 1rem;
+  }
+
+  .section-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* DARK MODE SUPPORT */
+/* ═══════════════════════════════════════════════════════════════ */
+
+body.dark-mode .admin-container {
+  background-color: #000;
+}
+
+body.dark-mode .admin-section {
+  color: var(--admin-text);
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #1a1a2e;
+  border-color: #333;
+}
